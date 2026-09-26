@@ -1,9 +1,24 @@
-grades.db
+# Python
 __pycache__/
-*.pyc
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+*.egg-info/
+
+# Local database (created on first run)
+instance/
+*.db
+*.db-wal
+*.db-shm
+grades.db
+
+# Tooling / editor
 .cache/
 .npm/
 .config/
 .local/
-*.zip
+.vscode/
+.idea/
 *.log
+*.zip

@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Dashboard · Grade Tracker{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <p class="eyebrow">{{ current_year }} term</p>
+    <h1>Your semester</h1>
+    <p id="headline">Grades, GPA and what is still outstanding.</p>
+  </div>
+  <div class="row row--tight">
+    <button type="button" class="btn" id="demo-button">Load sample data</button>
+    <button type="button" class="btn btn--primary" id="add-course">+ Add course</button>
+  </div>
+</div>
+
+<section class="grid grid--stats" id="stats" aria-label="Summary"></section>
+
+<div class="grid grid--split">
+  <section class="stack" aria-label="Courses">
+    <div class="card__head" style="margin-bottom: 0">
+      <div>
+        <h2>Courses</h2>
+        <p id="course-count">Nothing loaded yet.</p>
+      </div>
+      <a class="btn btn--sm btn--ghost" href="{{ url_for('settings_page') }}#data">Backup &amp; restore</a>
+    </div>
+    <div class="grid grid--courses" id="courses"></div>
+  </section>
+
+  <div class="stack">
+    <section class="card" aria-label="Upcoming work">
+      <div class="card__head">
+        <h2>Coming up</h2>
+        <span class="badge" id="upcoming-count">0</span>
+      </div>
+      <div class="calendar" id="upcoming"></div>
+    </section>
+
+    <section class="card" aria-label="Terms">
+      <div class="card__head">
+        <h2>By term</h2>
+        <span class="badge" id="target-badge"></span>
+      </div>
+      <div id="terms"></div>
+    </section>
+  </div>
+</div>
+
+<script type="application/json" id="bootstrap">{{ overview | tojson }}</script>
+{% endblock %}
+
+{% block scripts %}
+<script type="module" src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

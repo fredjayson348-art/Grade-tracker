@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}{{ code }} · Grade Tracker{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <p class="eyebrow">Error {{ code }}</p>
+    <h1>{{ message }}</h1>
+  </div>
+  <a class="btn" href="{{ url_for('dashboard') if current_user else url_for('login_page') }}">
+    {{ "Back to dashboard" if current_user else "Go to sign in" }}
+  </a>
+</div>
+{% endblock %}

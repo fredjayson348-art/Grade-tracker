@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+{% block title %}Course · Grade Tracker{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <p class="eyebrow"><a href="{{ url_for('dashboard') }}">Dashboard</a> / <span id="course-term">Course</span></p>
+    <h1 id="course-name">Loading…</h1>
+    <p id="course-sub">Fetching your assignments.</p>
+  </div>
+  <div class="row row--tight">
+    <button type="button" class="btn" id="edit-course">Edit</button>
+    <button type="button" class="btn" id="bulk-add">Quick add</button>
+    <button type="button" class="btn btn--primary" id="add-assignment">+ Assignment</button>
+  </div>
+</div>
+
+<section class="grid grid--stats" id="stats" aria-label="Course summary"></section>
+
+<div class="grid grid--split">
+  <section class="stack">
+    <div class="card card--flush">
+      <div class="table-wrap" style="border: none">
+        <table id="assignments">
+          <thead>
+            <tr>
+              <th scope="col">Assignment</th>
+              <th scope="col">Category</th>
+              <th scope="col" class="num">Weight</th>
+              <th scope="col" class="num">Score</th>
+              <th scope="col" class="num">%</th>
+              <th scope="col" class="num">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="assignment-rows"></tbody>
+        </table>
+      </div>
+    </div>
+    <p class="hint" id="rollup-note"></p>
+  </section>
+
+  <div class="stack">
+    <section class="card" aria-label="Targets">
+      <div class="card__head">
+        <h2>What do I need?</h2>
+      </div>
+      <div class="stack" id="target-panel"></div>
+    </section>
+
+    <section class="card" aria-label="Category breakdown">
+      <div class="card__head">
+        <h2>Categories</h2>
+      </div>
+      <div class="stack stack--sm" id="categories"></div>
+    </section>
+
+    <section class="card" aria-label="What-if calculator">
+      <div class="card__head">
+        <h2>What-if</h2>
+      </div>
+      <form class="stack stack--sm" id="whatif-form">
+        <div class="form-grid">
+          <div class="field">
+            <label for="wi-score">Score</label>
+            <input type="number" id="wi-score" step="any" min="0" value="100">
+          </div>
+          <div class="field">
+            <label for="wi-max">Out of</label>
+            <input type="number" id="wi-max" step="any" min="0.01" value="100">
+          </div>
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="wi-weight">Weight <span class="muted">(blank = equal)</span></label>
+            <input type="number" id="wi-weight" step="any" min="0" placeholder="equal">
+          </div>
+          <div class="field">
+            <label for="wi-category">Category</label>
+            <input type="text" id="wi-category" list="category-suggestions" maxlength="40" placeholder="Exams">
+          </div>
+        </div>
+        <datalist id="category-suggestions"></datalist>
+        <button type="submit" class="btn btn--block">Recalculate</button>
+      </form>
+      <div id="whatif-result" aria-live="polite"></div>
+    </section>
+
+    <section class="card" aria-label="Grade trend">
+      <div class="card__head">
+        <h2>Trend</h2>
+        <span class="hint" id="trend-note"></span>
+      </div>
+      <div id="trend"></div>
+    </section>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script type="module">
+  import { initCourse } from "{{ url_for('static', filename='js/course.js') }}";
+  initCourse({{ course_id }});
+</script>
+{% endblock %}

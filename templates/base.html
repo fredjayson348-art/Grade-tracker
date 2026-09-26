@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf-token" content="{{ csrf_token }}">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="color-scheme" content="dark light">
+  <meta name="description" content="Track weighted course grades, predict final results and calculate GPA.">
+  <title>{% block title %}Grade Tracker{% endblock %}</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>📊</text></svg>">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+  <script>
+    /* Resolve the theme before first paint so there is no flash. */
+    (function () {
+      var stored = localStorage.getItem("gt-theme");
+      if (!stored) stored = {{ (current_user.theme if current_user else 'system') | tojson }};
+      var light = window.matchMedia("(prefers-color-scheme: light)").matches;
+      document.documentElement.dataset.theme = stored === "system" ? (light ? "light" : "dark") : stored;
+    })();
+  </script>
+</head>
+<body data-page="{{ page|default('') }}">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  {% if current_user %}
+  <header class="topbar">
+    <div class="topbar__inner">
+      <a class="brand" href="{{ url_for('dashboard') }}">
+        <span class="brand__mark" aria-hidden="true">G</span>
+        <span>Grade Tracker</span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="{{ url_for('dashboard') }}" {% if page == 'dashboard' %}aria-current="page"{% endif %}>Dashboard</a>
+        {% if page == 'course' %}
+        <a href="{{ url_for('course_page', course_id=course_id) }}" aria-current="page">Course</a>
+        {% endif %}
+        <a href="{{ url_for('settings_page') }}" {% if page == 'settings' %}aria-current="page"{% endif %}>Settings</a>
+      </nav>
+      <div class="topbar__actions">
+        <button type="button" class="btn btn--ghost btn--icon" id="theme-toggle"
+                aria-label="Toggle colour theme" title="Toggle theme">☀</button>
+        <span class="badge nowrap" title="Signed in">{{ current_user.display_name or current_user.username }}</span>
+        <button type="button" class="btn btn--sm" id="logout">Sign out</button>
+      </div>
+    </div>
+  </header>
+  {% endif %}
+
+  <main id="main">
+    <div class="shell">
+      {% block content %}{% endblock %}
+    </div>
+  </main>
+
+  <div class="toasts" id="toasts" role="region" aria-label="Notifications" aria-live="polite"></div>
+
+  <script type="module">
+    import { initLogout } from "{{ url_for('static', filename='js/app.js') }}";
+    initLogout();
+  </script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>
