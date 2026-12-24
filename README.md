@@ -118,3 +118,12 @@ The `Procfile` runs gunicorn. Two things to get right:
   them.
 - The front end never assigns `innerHTML` to server data, so course titles and
   assignment names cannot inject markup.
+
+## Screenshots
+![Dashboard](dashboard.png)
+![Required score solver](solver.png)
+
+## What I learned
+While taking these screenshots, I found that course pages showed "Not found" on the live demo. The front end was requesting `/api/courses/<id>/detail`, but the Flask route was `/api/courses/<id>`. Passing backend tests don't prove the pages work, so I now also click through the app in the browser.
+
+
