@@ -16,7 +16,7 @@ function tone(percent) {
 /* ------------------------------------------------------------------ load */
 
 async function load({ silent = false } = {}) {
-  course = (await GT.get(`/api/courses/${window.courseId}/detail`)).course;
+  course = (await GT.get(`/api/courses/${window.courseId}`)).course;
   render();
   if (!silent) document.title = `${course.name} · Grade Tracker`;
 }
